@@ -1,0 +1,45 @@
+# Build & Cargo artifacts
+/target/
+**/*.rs.bk
+*.pdb
+*.dSYM/
+
+# Packaging & release outputs
+/dist/
+*.zip
+*.tar.gz
+*.exe
+!packaging/scripts/*.ps1
+
+# Private keys, certificates & local secrets (NEVER commit)
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.der
+*.jks
+*.snk
+*.sig
+.env
+.env.*
+secrets/
+
+# Local developer notes & portable/runtime data
+/GEMINI.md
+*.portable
+/data/
+*.arn
+*baseline*.json
+undo_log.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.log

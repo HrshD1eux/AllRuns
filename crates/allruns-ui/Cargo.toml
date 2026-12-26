@@ -1,0 +1,27 @@
+[package]
+name = "allruns-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "GPU-accelerated egui desktop application for AllRuns"
+
+[[bin]]
+name = "allruns"
+path = "src/main.rs"
+
+[dependencies]
+allruns-core = { path = "../allruns-core" }
+allruns-collect = { path = "../allruns-collect" }
+allruns-verify = { path = "../allruns-verify" }
+chrono.workspace = true
+crossbeam-channel.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui_extras.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true

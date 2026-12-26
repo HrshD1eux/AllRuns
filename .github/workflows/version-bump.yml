@@ -1,0 +1,111 @@
+name: Version Bump & Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Semver bump level"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    if: "github.event_name == 'workflow_dispatch' || (!contains(github.event.head_commit.message, 'chore(release):') && !contains(github.event.head_commit.message, '[skip ci]'))"
+    runs-on: ubuntu-latest
+    outputs:
+      bumped: ${{ steps.calc.outputs.bumped }}
+      tag: ${{ steps.calc.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: calc
+        shell: bash
+        run: |
+          CURRENT=$(grep -m1 '^version = ' Cargo.toml | sed -E 's/version = "([^"]+)"/\1/')
+          IFS='.' read -r MAJ MIN PAT <<< "$CURRENT"
+
+          REQ="${{ inputs.bump || 'auto' }}"
+          BUMP="$REQ"
+
+          if [ "$REQ" = "auto" ]; then
+            LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+            if [ -n "$LAST_TAG" ]; then
+              LOG=$(git log "${LAST_TAG}..HEAD" --pretty=format:"%s%n%b")
+            else
+              LOG=$(git log -n 20 --pretty=format:"%s%n%b")
+            fi
+
+            if echo "$LOG" | grep -qE '(^BREAKING CHANGE:|^[a-z]+(\([^)]*\))?!:)'; then
+              BUMP="major"
+            elif echo "$LOG" | grep -qE '^feat(\([^)]*\))?:'; then
+              BUMP="minor"
+            elif echo "$LOG" | grep -qE '^(fix|perf|refactor)(\([^)]*\))?:'; then
+              BUMP="patch"
+            else
+              echo "No releasable Conventional Commits found since '${LAST_TAG}'; skipping version bump."
+              echo "bumped=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          case "$BUMP" in
+            major)
+              MAJ=$((MAJ + 1)); MIN=0; PAT=0 ;;
+            minor)
+              MIN=$((MIN + 1)); PAT=0 ;;
+            patch)
+              PAT=$((PAT + 1)) ;;
+          esac
+
+          NEXT="${MAJ}.${MIN}.${PAT}"
+          TAG="v${NEXT}"
+          echo "Bumping ${CURRENT} -> ${NEXT} (${BUMP})"
+
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag ${TAG} already exists; skipping."
+            echo "bumped=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Update Cargo.toml, Inno Setup, Rustyard & Winget manifests
+          sed -i -E "0,/^version = \"[^\"]+\"/s//version = \"${NEXT}\"/" Cargo.toml
+          sed -i -E "s/#define MyAppVersion \"[^\"]+\"/#define MyAppVersion \"${NEXT}\"/" packaging/inno/AllRuns.iss
+          sed -i -E "s/^version = \"[^\"]+\"/version = \"${NEXT}\"/" rustyard.toml
+          for yf in packaging/winget/*.yaml; do
+            [ -f "$yf" ] || continue
+            sed -i -E "s/(PackageVersion: ).*/\1${NEXT}/" "$yf"
+            sed -i -E "s/AllRuns-[0-9]+\.[0-9]+\.[0-9]+-win64-setup\.exe/AllRuns-${NEXT}-win64-setup.exe/g" "$yf"
+            sed -i -E "s#/download/v[0-9]+\.[0-9]+\.[0-9]+/#/download/${TAG}/#g" "$yf"
+          done
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Cargo.toml packaging/inno/AllRuns.iss rustyard.toml packaging/winget/*.yaml
+          git commit -m "chore(release): ${TAG} [skip ci]"
+          git tag -a "$TAG" -m "Release ${TAG}"
+          git push origin main
+          git push origin "$TAG"
+
+          echo "bumped=true" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: bump
+    if: needs.bump.outputs.bumped == 'true'
+    uses: ./.github/workflows/release.yml
+    with:
+      tag_name: ${{ needs.bump.outputs.tag }}
+    secrets: inherit

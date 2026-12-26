@@ -1,0 +1,19 @@
+[package]
+name = "allruns-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Fast automation CLI for AllRuns"
+
+[[bin]]
+name = "allruns-cli"
+path = "src/main.rs"
+
+[dependencies]
+allruns-core = { path = "../allruns-core" }
+allruns-collect = { path = "../allruns-collect" }
+allruns-verify = { path = "../allruns-verify" }
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,62 @@
+{
+  "app_title": "AllRuns — Persistence & Autorun Explorer",
+  "toolbar": {
+    "rescan": "Rescan (F5)",
+    "scanning": "Scanning...",
+    "verifying": "Verifying signatures...",
+    "hide_microsoft": "Hide Microsoft",
+    "hide_windows": "Hide Windows",
+    "hide_vt_clean": "Hide VT Clean",
+    "unsigned_only": "Unsigned Only",
+    "search_placeholder": "Filter (e.g. sig:unsigned cat:wmi -microsoft /regex/) [Ctrl+F]",
+    "save_baseline": "Save Baseline",
+    "compare_baseline": "Compare Baseline (Ctrl+D)",
+    "clear_diff": "Clear Diff",
+    "undo_history": "Undo History",
+    "elevate_admin": "Elevate (Admin)",
+    "elevated_badge": "Administrator",
+    "standard_badge": "Standard User",
+    "options": "Options",
+    "help": "Help (F1)"
+  },
+  "tabs": {
+    "everything": "Everything",
+    "diffs": "Diffs"
+  },
+  "columns": {
+    "enabled": "On",
+    "entry_name": "Entry",
+    "description": "Description",
+    "publisher": "Publisher",
+    "signature": "Signer Status",
+    "image_path": "Image Path",
+    "arguments": "Arguments",
+    "category": "Category",
+    "arch": "Arch",
+    "launch_location": "Launch Location",
+    "sha256": "SHA-256",
+    "modified": "Timestamp",
+    "vt": "VT"
+  },
+  "details": {
+    "title": "Entry Inspector",
+    "no_selection": "Select any entry to inspect command line, signature chain, PE metadata, SHA-256, and persistence origin.",
+    "jump_regedit": "Jump to Registry",
+    "open_location": "Open File Location",
+    "open_everything": "Open in Everything",
+    "export_reg": "Export .reg",
+    "copy_sha256": "Copy SHA-256",
+    "copy_row": "Copy Summary",
+    "vt_check": "Check VirusTotal Hash",
+    "toggle_disable": "Disable",
+    "toggle_enable": "Enable",
+    "delete_entry": "Delete (Undoable)"
+  },
+  "boot_guard": {
+    "title": "Critical Boot / Logon Entry Guard",
+    "warning_body": "Disabling or deleting this entry may prevent Windows from booting or signing in.",
+    "confirm_checkbox": "I understand the risk and want to proceed anyway",
+    "proceed": "Proceed",
+    "cancel": "Cancel"
+  }
+}

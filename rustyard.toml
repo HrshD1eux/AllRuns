@@ -1,0 +1,41 @@
+[package]
+name = "AllRuns"
+slug = "allruns"
+app_id = "com.hrshd1eux.allruns"
+version = "0.1.0"
+license = "GPL-3.0-only"
+author = "HrshD1eux <hrshd1eux@proton.me>"
+repository = "https://github.com/HrshD1eux/AllRuns"
+summary = "Fast, open-source Rust replacement for Sysinternals Autoruns with parallel Authenticode/Catalog verification, baseline diffing, and Critical Boot Guard."
+platforms = ["windows-x64"]
+keywords = [
+    "autoruns",
+    "startup-manager",
+    "windows-security",
+    "persistence",
+    "forensics",
+    "authenticode",
+    "sysinternals",
+    "wmi",
+    "scheduled-tasks",
+    "baseline-diff",
+    "rust",
+    "egui",
+]
+
+[alternatives_to]
+name = "Microsoft Sysinternals Autoruns"
+comparison = """
+What AllRuns improves over Sysinternals Autoruns:
+- Open-source (GNU GPL-3.0-only) in safe Rust with a modular workspace architecture.
+- Parallel collection and background Authenticode + Windows Catalog verification with countersignature timestamps and COFF PE architecture checks (no UI freezes).
+- Baseline JSON + Sysinternals XML `.arn` snapshot diffing (+ Added, ~ Modified, - Removed).
+- Multi-user (`HKU\<SID>` + auto-mounted `NTUSER.DAT`) and Offline Windows forensic analysis (offline `SOFTWARE`/`SYSTEM`/`NTUSER.DAT` + offline `CatRoot` catalogs).
+- Live running PID correlation (`state:running`), per-row file icons, VirusTotal Free/Paid bulk lookup, Reversible Undo Ledger, and Critical Boot Guard.
+- Native Light/Dark themes and JSON-based i18n localization.
+
+Current honest gaps compared to Sysinternals Autoruns:
+- `.arn` interop supports XML `.arn` snapshots (`UTF-8` / `UTF-16`), not legacy proprietary binary `.arn` files.
+- Release binaries are unsigned until a public Authenticode code-signing certificate is configured.
+- Cross-platform Linux (`systemd`/XDG) and macOS (`launchd`) collector parsers are present, while full GUI packaging and live mutation target Windows x64 first.
+"""

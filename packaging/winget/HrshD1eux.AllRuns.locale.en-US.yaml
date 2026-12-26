@@ -1,0 +1,27 @@
+PackageIdentifier: HrshD1eux.AllRuns
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: HrshD1eux
+PublisherUrl: https://github.com/HrshD1eux/AllRuns
+PublisherSupportUrl: https://github.com/HrshD1eux/AllRuns/issues
+Author: HrshD1eux
+PackageName: AllRuns
+PackageUrl: https://github.com/HrshD1eux/AllRuns
+License: GPL-3.0-only
+LicenseUrl: https://github.com/HrshD1eux/AllRuns/blob/main/LICENSE
+ShortDescription: Fast, modern, open-source Rust replacement for Sysinternals Autoruns.
+Description: >-
+  AllRuns inspects Windows Auto-Start Extension Points (ASEPs) in parallel with
+  offline-first Authenticode and Windows Catalog signature verification,
+  baseline snapshot diffing, reversible undo/quarantine logging, and a
+  Critical Boot Guard.
+Tags:
+  - autoruns
+  - startup
+  - security
+  - sysinternals
+  - persistence
+  - forensics
+  - rust
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0
