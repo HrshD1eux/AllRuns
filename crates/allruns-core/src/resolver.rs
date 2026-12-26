@@ -554,8 +554,8 @@ impl ClsidLookup for WindowsClsidLookup {
                 if q2.is_ok() {
                     let u16_len = (byte_len as usize) / 2;
                     let mut u16_buf = Vec::with_capacity(u16_len);
-                    for chunk in buf[..u16_len * 2].chunks_exact(2) {
-                        u16_buf.push(u16::from_le_bytes([chunk[0], chunk[1]]));
+                    for chunk in buf[..u16_len * 2].as_chunks::<2>().0 {
+                        u16_buf.push(u16::from_le_bytes(*chunk));
                     }
                     let end = u16_buf
                         .iter()

@@ -260,8 +260,8 @@ pub fn parse_winsock_packed_item(bytes: &[u8]) -> Option<(String, Option<String>
 fn decode_utf16_slice_at(bytes: &[u8]) -> Option<String> {
     let u16_len = bytes.len() / 2;
     let mut units = Vec::with_capacity(u16_len);
-    for c in bytes[..u16_len * 2].chunks_exact(2) {
-        let u = u16::from_le_bytes([c[0], c[1]]);
+    for c in bytes[..u16_len * 2].as_chunks::<2>().0 {
+        let u = u16::from_le_bytes(*c);
         if u == 0 {
             break;
         }

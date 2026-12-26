@@ -234,14 +234,14 @@ impl ArnItemFields {
 fn decode_xml_bytes(bytes: &[u8]) -> String {
     if bytes.starts_with(&[0xFF, 0xFE]) {
         let mut units = Vec::with_capacity((bytes.len() - 2) / 2);
-        for c in bytes[2..].chunks_exact(2) {
-            units.push(u16::from_le_bytes([c[0], c[1]]));
+        for c in bytes[2..].as_chunks::<2>().0 {
+            units.push(u16::from_le_bytes(*c));
         }
         String::from_utf16_lossy(&units)
     } else if bytes.starts_with(&[0xFE, 0xFF]) {
         let mut units = Vec::with_capacity((bytes.len() - 2) / 2);
-        for c in bytes[2..].chunks_exact(2) {
-            units.push(u16::from_be_bytes([c[0], c[1]]));
+        for c in bytes[2..].as_chunks::<2>().0 {
+            units.push(u16::from_be_bytes(*c));
         }
         String::from_utf16_lossy(&units)
     } else {

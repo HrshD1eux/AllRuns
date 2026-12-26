@@ -105,8 +105,8 @@ impl RegValueItem {
         }
         let u16_len = self.raw_bytes.len() / 2;
         let mut units = Vec::with_capacity(u16_len);
-        for chunk in self.raw_bytes[..u16_len * 2].chunks_exact(2) {
-            units.push(u16::from_le_bytes([chunk[0], chunk[1]]));
+        for chunk in self.raw_bytes[..u16_len * 2].as_chunks::<2>().0 {
+            units.push(u16::from_le_bytes(*chunk));
         }
         let mut out = Vec::new();
         for slice in units.split(|&c| c == 0) {
@@ -173,8 +173,8 @@ impl RegValueItem {
 pub fn utf16_bytes_to_string(bytes: &[u8]) -> String {
     let u16_len = bytes.len() / 2;
     let mut units = Vec::with_capacity(u16_len);
-    for chunk in bytes[..u16_len * 2].chunks_exact(2) {
-        units.push(u16::from_le_bytes([chunk[0], chunk[1]]));
+    for chunk in bytes[..u16_len * 2].as_chunks::<2>().0 {
+        units.push(u16::from_le_bytes(*chunk));
     }
     let end = units.iter().position(|&c| c == 0).unwrap_or(units.len());
     String::from_utf16_lossy(&units[..end]).trim().to_string()
@@ -970,8 +970,10 @@ mod nt_reg {
                 let name_bytes = u32::from_le_bytes(buf[12..16].try_into().ok()?) as usize;
                 if 16 + name_bytes <= buf.len() {
                     let units: Vec<u16> = buf[16..16 + name_bytes]
-                        .chunks_exact(2)
-                        .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                        .as_chunks::<2>()
+                        .0
+                        .iter()
+                        .map(|c| u16::from_le_bytes(*c))
                         .collect();
                     out.push(sanitize_registry_name(&units));
                 }
@@ -1019,8 +1021,10 @@ mod nt_reg {
                 let name_bytes = u32::from_le_bytes(buf[16..20].try_into().ok()?) as usize;
                 let name = if 20 + name_bytes <= buf.len() {
                     let units: Vec<u16> = buf[20..20 + name_bytes]
-                        .chunks_exact(2)
-                        .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                        .as_chunks::<2>()
+                        .0
+                        .iter()
+                        .map(|c| u16::from_le_bytes(*c))
                         .collect();
                     sanitize_registry_name(&units)
                 } else {
