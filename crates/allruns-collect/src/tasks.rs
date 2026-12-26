@@ -7,6 +7,7 @@ use allruns_core::{AsepCategory, AsepEntry, EntrySource, Wow64Arch, extract_clsi
 use quick_xml::Reader;
 use quick_xml::events::Event;
 use std::collections::HashSet;
+#[cfg(windows)]
 use std::path::Path;
 use walkdir::WalkDir;
 
@@ -18,6 +19,7 @@ pub fn collect() -> Vec<AsepEntry> {
 
 pub fn collect_with(ctx: &RegContext) -> Vec<AsepEntry> {
     let mut entries = Vec::new();
+    #[cfg_attr(not(windows), allow(unused_mut))]
     let mut seen_paths: HashSet<String> = HashSet::new();
 
     #[cfg(windows)]

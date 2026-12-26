@@ -4,7 +4,9 @@
 #[cfg(windows)]
 use crate::entry_builder::{EntrySpec, build_entry};
 use crate::reg::RegContext;
-use allruns_core::{AsepCategory, AsepEntry, EntrySource, Wow64Arch};
+use allruns_core::AsepEntry;
+#[cfg(windows)]
+use allruns_core::{AsepCategory, EntrySource, Wow64Arch};
 #[cfg(windows)]
 use std::collections::HashMap;
 

@@ -1,9 +1,12 @@
 // Copyright (C) 2026 HrshD1eux <hrshd1eux@proton.me>
 // SPDX-License-Identifier: GPL-3.0-only
 
+#[cfg(windows)]
 use crate::entry_builder::{EntrySpec, build_entry_in};
 use crate::reg::RegContext;
-use allruns_core::{AsepCategory, AsepEntry, EntrySource, Wow64Arch};
+use allruns_core::AsepEntry;
+#[cfg(windows)]
+use allruns_core::{AsepCategory, EntrySource, Wow64Arch};
 
 /// Collects Background Intelligent Transfer Service (BITS) jobs, including
 /// `IBackgroundCopyJob2::GetNotifyCmdLine` persistence commands (MITRE ATT&CK T1197).

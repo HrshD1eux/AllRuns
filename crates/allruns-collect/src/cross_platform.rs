@@ -297,23 +297,23 @@ pub fn parse_launchd_plist(path: &Path, xml: &str, domain: &str) -> Option<AsepE
 #[cfg(target_os = "linux")]
 pub fn collect_unix() -> Vec<AsepEntry> {
     let mut entries = Vec::new();
-    let mut systemd_dirs = vec![
+    let systemd_dirs = [
         ("/etc/systemd/system", "system"),
         ("/lib/systemd/system", "system-pkg"),
     ];
     let user_systemd = std::env::var("HOME")
         .ok()
         .map(|h| std::path::PathBuf::from(h).join(".config/systemd/user"));
-    if let Some(dir) = &user_systemd {
-        if let Ok(rd) = std::fs::read_dir(dir) {
-            for item in rd.flatten() {
-                let p = item.path();
-                if p.extension().is_some_and(|e| e == "service")
-                    && let Ok(text) = std::fs::read_to_string(&p)
-                    && let Some(e) = parse_systemd_service(&p, &text, "user")
-                {
-                    entries.push(e);
-                }
+    if let Some(dir) = &user_systemd
+        && let Ok(rd) = std::fs::read_dir(dir)
+    {
+        for item in rd.flatten() {
+            let p = item.path();
+            if p.extension().is_some_and(|e| e == "service")
+                && let Ok(text) = std::fs::read_to_string(&p)
+                && let Some(e) = parse_systemd_service(&p, &text, "user")
+            {
+                entries.push(e);
             }
         }
     }

@@ -18,6 +18,7 @@ pub mod tasks;
 pub mod wmi;
 
 use allruns_core::{AsepCategory, AsepEntry};
+#[cfg(windows)]
 use rayon::prelude::*;
 
 pub use mutate::{
@@ -47,7 +48,7 @@ pub fn collect_all_for_target(opts: &CollectOptions) -> Result<Vec<AsepEntry>, R
         if let Some(wanted) = opts.category {
             all.retain(|e| e.category == wanted);
         }
-        return Ok(all);
+        Ok(all)
     }
 
     #[cfg(windows)]
