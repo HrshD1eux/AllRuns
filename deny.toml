@@ -2,6 +2,13 @@
 version = 2
 db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
+ignore = [
+    # AllRuns only uses quick-xml::Reader (not NsReader or BytesStart::attributes())
+    "RUSTSEC-2026-0194",
+    "RUSTSEC-2026-0195",
+    # chrono transitive/workspace usage tracked separately (no security vulnerability)
+    "RUSTSEC-2026-0543",
+]
 
 [licenses]
 version = 2

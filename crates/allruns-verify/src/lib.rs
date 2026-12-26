@@ -10,7 +10,7 @@ use allruns_core::{AsepEntry, EntryStatus, PeMetadata, SignatureInfo};
 use chrono::{DateTime, Utc};
 use rayon::prelude::*;
 use sha2::{Digest, Sha256};
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufReader, Read};
 use std::path::{Path, PathBuf};
@@ -220,6 +220,7 @@ pub fn verify_single_path_with_catalog(
 pub fn collect_running_image_pids() -> HashMap<String, Vec<u32>> {
     #[cfg(windows)]
     {
+        use std::collections::HashSet;
         use windows::Win32::Foundation::{CloseHandle, INVALID_HANDLE_VALUE};
         use windows::Win32::System::Diagnostics::ToolHelp::{
             CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW,
