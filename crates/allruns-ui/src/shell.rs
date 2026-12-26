@@ -4,6 +4,7 @@
 use allruns_core::{AsepEntry, EntrySource};
 use std::path::Path;
 
+#[cfg(windows)]
 pub const APP_USER_MODEL_ID: &str = "com.hrshd1eux.allruns";
 
 /// Registers the Windows AppUserModelID (`com.hrshd1eux.allruns`) for taskbar grouping.
