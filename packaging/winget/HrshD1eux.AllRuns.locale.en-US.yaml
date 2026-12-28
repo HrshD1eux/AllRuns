@@ -22,6 +22,10 @@ Tags:
   - sysinternals
   - persistence
   - forensics
+  - dfir
+  - incident-response
+  - authenticode
+  - threat-hunting
   - rust
 ManifestType: defaultLocale
 ManifestVersion: 1.9.0
