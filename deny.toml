@@ -8,9 +8,11 @@ ignore = [
     "RUSTSEC-2026-0195",
     # chrono transitive/workspace usage tracked separately (no security vulnerability)
     "RUSTSEC-2026-0543",
-    # zbus 4.4.0 is pulled transitively on Linux only by accesskit_unix 0.13 (eframe 0.31);
-    # AllRuns does not expose a D-Bus service on any bus, and accesskit_unix pins zbus to ^4.4
+    # zbus 4.4.0 / zvariant 4.2.0 are pulled transitively on Linux only by accesskit_unix 0.13 (eframe 0.31);
+    # AllRuns does not expose a D-Bus service on any bus, and accesskit_unix pins zbus/zvariant to ^4.x
     "RUSTSEC-2026-0724",
+    "RUSTSEC-2026-0740",
+    "RUSTSEC-2026-0741",
 ]
 
 [licenses]
