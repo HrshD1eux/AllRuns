@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Deletion &amp; Uninstall Guide — AllRuns</title>
+  <meta name="description" content="Step-by-step instructions to revert disabled items safely, remove local config/undo/cache files, and uninstall AllRuns completely." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="nav-brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="AllRuns Logo" />
+        <span>AllRuns</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./index.html#screenshots">Screenshots</a>
+        <a class="nav-link" href="./safety.html">Safety &amp; Risks</a>
+        <a class="nav-link" href="./terms.html">Terms of Use</a>
+        <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+        <a class="nav-link active" href="./data-deletion.html">Data Deletion</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-sm" href="https://github.com/HrshD1eux/AllRuns" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-sm btn-primary" href="https://github.com/HrshD1eux/AllRuns/releases" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="./index.html">Home</a> <span>/</span> <span>Data Deletion Guide</span>
+      </div>
+      <h1>Data Deletion &amp; Complete Removal Guide</h1>
+      <p>
+        AllRuns creates no cloud account and sends nothing to remote developer servers. Deleting the application binaries and its local data directory removes 100% of stored settings, undo logs, and caches.
+      </p>
+      <div class="doc-hero-meta">
+        <span class="pill pill-catalog">100% Local State</span>
+        <span class="pill pill-verified">Zero Server Data</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container doc-layout">
+    <aside class="doc-toc" aria-label="Table of Contents">
+      <p class="doc-toc-title">Deletion Steps</p>
+      <nav>
+        <a href="#step-1">1. Restore Disabled Items</a>
+        <a href="#step-2">2. Delete Local Data</a>
+        <a href="#step-3">3. Uninstall Application</a>
+        <a href="#step-4">4. Revoke VT API Key</a>
+        <a href="#server-data">5. Server-Side Data</a>
+      </nav>
+      <hr />
+      <p class="doc-toc-title">Related Pages</p>
+      <nav>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="./safety.html">Safety &amp; Recovery</a>
+      </nav>
+    </aside>
+
+    <div class="doc-article">
+      <div class="callout callout-danger" role="alert">
+        <strong class="callout-title">
+          <span class="pill pill-danger">IMPORTANT ORDERING WARNING</span>
+          Revert Disabled OS Entries BEFORE Deleting <code>undo_log.json</code>
+        </strong>
+        <p>
+          If you disabled or deleted Windows Registry keys, Services, Drivers, Tasks, or WMI items using AllRuns and still want them back, <strong>revert them in AllRuns &rarr; Undo History BEFORE deleting your data folder</strong>. Deleting <code>undo_log.json</code> removes AllRuns&rsquo; restore metadata, leaving disabled items off until manually restored via <code>regedit.exe</code>, <code>services.msc</code>, or <code>AutorunsDisabled</code> keys.
+        </p>
+      </div>
+
+      <section id="step-1" class="doc-card">
+        <h2>Step 1 &mdash; Review &amp; Revert Undo History</h2>
+        <ol>
+          <li>Open <code>allruns.exe</code> (launch as Administrator if past edits touched <code>HKLM</code>, Services, Drivers, or System Tasks).</li>
+          <li>Click <strong>Undo History (N)</strong> in the toolbar to inspect changes recorded in <code>undo_log.json</code>.</li>
+          <li>Click <strong>Revert</strong> on any disabled or deleted persistence item you want restored.</li>
+          <li>Confirm Windows apps and services launch normally before deleting AllRuns data.</li>
+        </ol>
+      </section>
+
+      <section id="step-2" class="doc-card">
+        <h2>Step 2 &mdash; Delete Local Config, Undo Ledger &amp; Caches</h2>
+        <h3>A. Standard Mode (<code>%LOCALAPPDATA%\AllRuns</code>)</h3>
+        <p>Deletes <code>config.json</code>, <code>undo_log.json</code>, and <code>vt_cache.json</code> in PowerShell:</p>
+        <div class="code-block-wrap">
+          <button type="button" class="copy-btn" data-copy-target="cmd-std-del">Copy</button>
+          <pre><code id="cmd-std-del">Remove-Item -Recurse -Force "$env:LOCALAPPDATA\AllRuns" -ErrorAction SilentlyContinue</code></pre>
+        </div>
+
+        <h3>B. Portable Mode (<code>allruns.portable</code>)</h3>
+        <p>Remove the <code>data\</code> folder next to <code>allruns.exe</code> (or delete the portable folder itself):</p>
+        <div class="code-block-wrap">
+          <button type="button" class="copy-btn" data-copy-target="cmd-port-del">Copy</button>
+          <pre><code id="cmd-port-del">Remove-Item -Recurse -Force ".\data" -ErrorAction SilentlyContinue</code></pre>
+        </div>
+
+        <h3>C. Linux / macOS Builds (If Compiled Locally)</h3>
+        <div class="code-block-wrap">
+          <button type="button" class="copy-btn" data-copy-target="cmd-unix-del">Copy</button>
+          <pre><code id="cmd-unix-del"># Linux
+rm -rf "${XDG_DATA_HOME:-$HOME/.local/share}/allruns"
+
+# macOS
+rm -rf "$HOME/Library/Application Support/com.hrshd1eux.allruns"</code></pre>
+        </div>
+
+        <p>
+          <strong>Manual Exports:</strong> Remove any baseline <code>.json</code>, XML <code>.arn</code>, or <code>.reg</code> backup files you saved manually to other folders.
+        </p>
+      </section>
+
+      <section id="step-3" class="doc-card">
+        <h2>Step 3 &mdash; Uninstall Application Binaries</h2>
+        <ul>
+          <li><strong>Windows Settings / Inno Setup:</strong> Open <em>Windows Settings &rarr; Apps &rarr; Installed Apps</em> &rarr; select <strong>AllRuns</strong> &rarr; click <strong>Uninstall</strong> (or run <code>unins000.exe</code>).</li>
+          <li><strong>Winget (if installed via Winget):</strong>
+            <div class="code-block-wrap">
+              <button type="button" class="copy-btn" data-copy-target="cmd-winget-del">Copy</button>
+              <pre><code id="cmd-winget-del">winget uninstall HrshD1eux.AllRuns</code></pre>
+            </div>
+          </li>
+          <li><strong>Portable ZIP:</strong> Delete the extracted directory after finishing Steps 1 and 2.</li>
+        </ul>
+      </section>
+
+      <section id="step-4" class="doc-card">
+        <h2>Step 4 &mdash; Revoke Optional VirusTotal API Key (If Configured)</h2>
+        <p>
+          Deleting <code>config.json</code> removes your API key locally. If you want to invalidate that key on VirusTotal&rsquo;s side as well, rotate or revoke it from your account settings on <a href="https://www.virustotal.com/" target="_blank" rel="noopener">virustotal.com</a>.
+        </p>
+      </section>
+
+      <section id="server-data" class="doc-card">
+        <h2>5. Server-Side Data &amp; Deletion Inquiries</h2>
+        <p>
+          HrshD1eux retains <strong>zero server-side user data</strong>. If you submitted public issues or pull requests on GitHub and need edits or assistance, manage them on GitHub or email <code>hrshd1eux@proton.me</code>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>AllRuns &bull; Data Deletion Guide &bull; Copyright &copy; 2026 HrshD1eux</span>
+        <span>
+          <a href="./index.html">Overview</a> &bull;
+          <a href="./safety.html">Safety</a> &bull;
+          <a href="./terms.html">Terms</a> &bull;
+          <a href="./privacy.html">Privacy</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

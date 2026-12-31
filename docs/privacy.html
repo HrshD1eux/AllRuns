@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AllRuns</title>
+  <meta name="description" content="AllRuns Privacy Policy: Offline-first design, zero telemetry, local data storage, opt-in VirusTotal SHA-256 hash lookups, and excluded sensitive folders." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="nav-brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="AllRuns Logo" />
+        <span>AllRuns</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./index.html#screenshots">Screenshots</a>
+        <a class="nav-link" href="./safety.html">Safety &amp; Risks</a>
+        <a class="nav-link" href="./terms.html">Terms of Use</a>
+        <a class="nav-link active" href="./privacy.html">Privacy Policy</a>
+        <a class="nav-link" href="./data-deletion.html">Data Deletion</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-sm" href="https://github.com/HrshD1eux/AllRuns" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-sm btn-primary" href="https://github.com/HrshD1eux/AllRuns/releases" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="./index.html">Home</a> <span>/</span> <span>Privacy Policy</span>
+      </div>
+      <h1>Privacy Policy</h1>
+      <p>
+        AllRuns is built offline-first. We operate no telemetry servers, analytics pipelines, advertising SDKs, crash-reporting services, or user accounts.
+      </p>
+      <div class="doc-hero-meta">
+        <span class="pill pill-verified">Zero Telemetry Default</span>
+        <span class="pill pill-catalog">Effective: December 31, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container doc-layout">
+    <aside class="doc-toc" aria-label="Table of Contents">
+      <p class="doc-toc-title">On This Page</p>
+      <nav>
+        <a href="#summary">1. Zero-Telemetry Guarantee</a>
+        <a href="#local-data">2. Local Data Storage</a>
+        <a href="#exclusions">3. Excluded User Paths</a>
+        <a href="#opt-in-net">4. Opt-In Network Calls</a>
+        <a href="#maturity">5. Beta &amp; System Warnings</a>
+        <a href="#contact">6. Hosting &amp; Contact</a>
+      </nav>
+      <hr />
+      <p class="doc-toc-title">Related Pages</p>
+      <nav>
+        <a href="./data-deletion.html">Data Deletion Guide</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="./safety.html">Safety &amp; Recovery</a>
+      </nav>
+    </aside>
+
+    <div class="doc-article">
+      <div id="summary" class="callout callout-verified">
+        <strong class="callout-title">
+          <span class="pill pill-verified">ZERO TELEMETRY</span>
+          No Data Collected or Sent to the Developer
+        </strong>
+        <p>
+          By default, <strong>AllRuns makes zero outbound network requests</strong> on launch, during system scans, while checking signatures, during diff comparisons, or on exit. No machine IDs, file lists, registry exports, or crash dumps are ever sent to HrshD1eux.
+        </p>
+      </div>
+
+      <div class="callout callout-warning" role="alert">
+        <strong class="callout-title">
+          <span class="pill pill-warning">EARLY PROJECT &amp; SYSTEM NOTICE</span>
+          Software Maturity &amp; Local Modification Caution
+        </strong>
+        <p>
+          AllRuns is a new open-source project (<code>v0.1.x</code>), so bugs or unexpected errors can occur. Before modifying Windows Registry entries, Services, Drivers, Tasks, or system files, review <a href="./safety.html">Safety &amp; Risks</a> and <a href="./terms.html">Terms of Use</a>.
+        </p>
+      </div>
+
+      <section id="local-data" class="doc-card">
+        <h2>2. Information Stored Locally on Your Device</h2>
+        <p>
+          Depending on whether you use Standard Mode or Portable Mode (when an empty <code>allruns.portable</code> file sits next to the executable), local files are stored strictly under:
+        </p>
+        <ul>
+          <li><strong>Standard Mode:</strong> <code>%LOCALAPPDATA%\AllRuns\</code> (Windows) or standard OS app-data folder.</li>
+          <li><strong>Portable Mode:</strong> <code>&lt;exe_dir&gt;\data\</code> next to <code>allruns.exe</code> / <code>allruns-cli.exe</code>.</li>
+        </ul>
+
+        <div class="table-card" style="margin-top: 14px; margin-bottom: 0;">
+          <div class="table-scroll">
+            <table class="web-table">
+              <thead>
+                <tr>
+                  <th>Local File</th>
+                  <th>Purpose</th>
+                  <th>Retention &amp; Control</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>config.json</code></td>
+                  <td>Saves Light/Dark theme, locale, visible columns, scan preferences, and—only if you enter one—your VirusTotal v3 API key.</td>
+                  <td>Stored locally only; wipe anytime via <a href="./data-deletion.html">Data Deletion</a>.</td>
+                </tr>
+                <tr>
+                  <td><code>undo_log.json</code></td>
+                  <td>Atomic pre-edit snapshots (Registry values, service <code>Start</code> types, tasks, WMI/BITS metadata) for Undo History.</td>
+                  <td>Stays on your disk until you revert or delete it.</td>
+                </tr>
+                <tr>
+                  <td><code>vt_cache.json</code></td>
+                  <td>Caches SHA-256 VirusTotal lookup verdicts to avoid duplicate lookups for identical hashes.</td>
+                  <td>Created only if you explicitly enable VirusTotal checks.</td>
+                </tr>
+                <tr>
+                  <td>User-Saved Baselines (<code>.json</code> / <code>.arn</code>)</td>
+                  <td>Snapshots exported manually via <em>Save Baseline</em> or <code>--save-baseline</code> (contains paths, hashes, signers).</td>
+                  <td>Saved only to user-chosen paths; handle exported inventories carefully.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="exclusions" class="doc-card">
+        <h2>3. Sensitive Path Exclusions &amp; Inspection Scope</h2>
+        <p>
+          AllRuns only enumerates documented Windows Auto-Start Extension Points (Registry Run keys, Winlogon, Services, Drivers, Tasks, Explorer ShellEx, Codecs, LSA/Winsock/Print, WMI <code>root\subscription</code>, BITS jobs, Office add-ins, Startup folders) plus explicitly user-selected offline Windows directories (<code>RegLoadAppKeyW</code>).
+        </p>
+        <p>
+          AllRuns <strong>never reads or opens</strong> unrelated personal browser profiles, SSH keys, or credential stores such as <code>.mozilla</code>, <code>.ssh</code>, <code>.gnupg</code>, <code>.aws</code>, <code>.kube</code>, <code>.docker</code>, or <code>.password-store</code>.
+        </p>
+      </section>
+
+      <section id="opt-in-net" class="doc-card">
+        <h2>4. Explicit Opt-In Network Connections</h2>
+        <p>External network requests happen <strong>only</strong> when explicitly enabled or triggered by you:</p>
+        <ol>
+          <li>
+            <strong>VirusTotal v3 Hash Lookups (Opt-In + API Key):</strong>
+            Disabled by default. When enabled in <em>Options</em> with your own API key and triggered by you, AllRuns sends an HTTPS <code>GET</code> request containing <strong>only the SHA-256 digest</strong> (<code>https://www.virustotal.com/api/v3/files/&lt;sha256&gt;</code>) and your <code>x-apikey</code> header. <strong>AllRuns never uploads executable binaries, documents, or registry keys.</strong> See <a href="https://docs.virustotal.com/docs/privacy-policy" target="_blank" rel="noopener">VirusTotal&rsquo;s Privacy Policy</a>.
+          </li>
+          <li>
+            <strong>Online CRL / OCSP Certificate Revocation Checks (Opt-In):</strong>
+            By default, <code>WinVerifyTrust</code> runs offline (<code>WTD_CACHE_ONLY_URL_RETRIEVAL | WTD_REVOCATION_CHECK_NONE</code>). Only if you explicitly toggle online revocation checking, click <em>Recheck CRL/OCSP</em>, or pass <code>--check-revocation</code> on the CLI will Windows contact Certificate Authority CRL/OCSP endpoints listed in those binaries.
+          </li>
+          <li>
+            <strong>Browser Links:</strong> Clicking external links (GitHub, VirusTotal report URLs) opens your browser only on direct click.
+          </li>
+        </ol>
+      </section>
+
+      <section id="maturity" class="doc-card">
+        <h2>5. New Project Notice &amp; Data Removal</h2>
+        <p>
+          Because AllRuns (<code>v0.1.x</code>) is early-stage software, verify critical system changes cautiously and see the <a href="./data-deletion.html">Data Deletion Guide</a> whenever you want to revert modifications and clear all local files.
+        </p>
+      </section>
+
+      <section id="contact" class="doc-card">
+        <h2>6. Website Hosting &amp; Contact</h2>
+        <p>
+          This documentation site is static HTML/CSS/JS hosted via GitHub Pages (setting zero AllRuns cookies or tracking scripts; standard HTTP access logs are governed by GitHub&rsquo;s Privacy Statement).
+        </p>
+        <p>
+          Questions or security reports? Contact <strong>HrshD1eux</strong> at <code>hrshd1eux@proton.me</code> or file an issue on <a href="https://github.com/HrshD1eux/AllRuns/issues" target="_blank" rel="noopener">GitHub Issues</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>AllRuns &bull; Privacy Policy &bull; Copyright &copy; 2026 HrshD1eux</span>
+        <span>
+          <a href="./index.html">Overview</a> &bull;
+          <a href="./safety.html">Safety</a> &bull;
+          <a href="./terms.html">Terms</a> &bull;
+          <a href="./data-deletion.html">Data Deletion</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

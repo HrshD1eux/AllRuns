@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllRuns — Modern Rust Persistence &amp; Autorun Explorer</title>
+  <meta name="description" content="Official AllRuns website: Light-theme overview, real desktop UI screenshots, safety warnings, Terms of Use, Privacy Policy, and Data Deletion guide." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="nav-brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="AllRuns Logo" />
+        <span>AllRuns</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-link active" href="./index.html">Overview</a>
+        <a class="nav-link" href="#screenshots">Screenshots</a>
+        <a class="nav-link" href="./safety.html">Safety &amp; Risks</a>
+        <a class="nav-link" href="./terms.html">Terms of Use</a>
+        <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+        <a class="nav-link" href="./data-deletion.html">Data Deletion</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-sm" href="https://github.com/HrshD1eux/AllRuns" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-sm btn-primary" href="https://github.com/HrshD1eux/AllRuns/releases" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badges">
+          <span class="pill pill-warning">Early Release v0.1.0 • Beta</span>
+          <span class="pill pill-verified">Offline-First &amp; Zero Telemetry</span>
+          <span class="pill pill-catalog">GPL-3.0-only</span>
+        </div>
+        <h1>Fast, Transparent Windows Persistence Inspection</h1>
+        <p class="hero-lead">
+          AllRuns is an open-source Rust replacement for Microsoft Sysinternals Autoruns with parallel Authenticode &amp; Windows Catalog verification, baseline diffing, reversible undo logs, and Critical Boot Guard.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/HrshD1eux/AllRuns/releases" target="_blank" rel="noopener">Download Latest Release</a>
+          <a class="btn" href="#screenshots">Explore UI Screenshots</a>
+          <a class="btn" href="./safety.html">Read Safety Warnings</a>
+        </div>
+        <div class="hero-meta">
+          App ID: <code>com.hrshd1eux.allruns</code> &bull; Windows x64, Linux &amp; macOS builds &bull; Dual Light &amp; Dark Themes
+        </div>
+      </div>
+
+      <div class="hero-preview-card">
+        <img
+          id="hero-shot-img"
+          src="./assets/screenshot-light-main.png"
+          alt="AllRuns Desktop Application in Light Theme"
+        />
+        <div class="hero-preview-caption">
+          <span>AllRuns Desktop UI (Light Mode) &mdash; 1,611 entries scanned &amp; verified</span>
+          <span>Click to enlarge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Prominent Warnings Section -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="notices-grid">
+          <div class="callout callout-warning" role="alert">
+            <strong class="callout-title">
+              <span class="pill pill-warning">NEW PROJECT</span>
+              Early Development Notice (<code>v0.1.x</code>)
+            </strong>
+            <p>
+              AllRuns is a newly launched open-source project. <strong>Bugs, UI glitches, collector edge cases, unexpected errors, or false positives/negatives in trust badges can appear during use.</strong> Please report issues on <a href="https://github.com/HrshD1eux/AllRuns/issues" target="_blank" rel="noopener">GitHub Issues</a> and test carefully before bulk system edits.
+            </p>
+          </div>
+
+          <div class="callout callout-danger" role="alert">
+            <strong class="callout-title">
+              <span class="pill pill-danger">SYSTEM &amp; REGISTRY WARNING</span>
+              Caution Before Modifying System Entries
+            </strong>
+            <p>
+              Scanning is strictly read-only, but <strong>Disabling or Deleting</strong> entries edits <strong>Windows Registry keys, Services, Drivers, Tasks, WMI subscriptions, or system startup files</strong>. Mistakes can cause <strong>boot failure, broken logon, BSODs, or broken software</strong>. Read the <a href="./safety.html">Safety Matrix</a> &amp; <a href="./terms.html">Terms of Use</a> first.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Capabilities -->
+    <section class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Built for Speed &amp; Safety</span>
+          <h2>Key Capabilities</h2>
+          <p>Designed to avoid sequential UI freezes while keeping administrative changes auditable and reversible.</p>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="card">
+            <span class="pill pill-verified" style="align-self: flex-start;">Offline Cryptography</span>
+            <h3>Parallel Authenticode &amp; Catalog Verify</h3>
+            <p>Runs <code>WinVerifyTrust</code> and <code>CryptCATAdmin*</code> checks across threads with offline cache-only flags by default—preventing 15s CRL network hangs.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-catalog" style="align-self: flex-start;">Baseline &amp; .arn Diffing</span>
+            <h3>Track Persistence Changes</h3>
+            <p>Save signed JSON or XML <code>.arn</code> snapshots and highlight <code>+ Added</code>, <code>~ Modified</code>, and <code>- Removed</code> entries in the GUI or CLI.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-danger" style="align-self: flex-start;">Boot Protection</span>
+            <h3>Reversible Undo + Boot Guard</h3>
+            <p>Records every change to <code>undo_log.json</code> before mutating the OS and protects <code>Userinit</code>, <code>Shell</code>, <code>BootExecute</code>, and core drivers behind secondary prompts.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-muted" style="align-self: flex-start;">DFIR Ready</span>
+            <h3>Multi-User &amp; Offline Hives</h3>
+            <p>Inspect loaded or unloaded <code>HKEY_USERS\&lt;SID&gt;</code> profiles and offline <code>D:\Windows</code> volumes via <code>RegLoadAppKeyW</code> and offline <code>CatRoot</code>.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-verified" style="align-self: flex-start;">Zero Telemetry</span>
+            <h3>Opt-In Network Only</h3>
+            <p>Makes zero network requests on startup or default scans. VirusTotal v3 SHA-256 hash lookups and CRL/OCSP rechecks require explicit opt-in.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-catalog" style="align-self: flex-start;">Portable Mode</span>
+            <h3>Zero-Install Isolation</h3>
+            <p>Drop an empty <code>allruns.portable</code> file next to the binary to isolate configs, caches, and undo history cleanly in <code>./data/</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Screenshots Showcase -->
+    <section id="screenshots" class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interface Tour</span>
+          <h2>Real Desktop Screenshots</h2>
+          <p>Switch between captured views from <code>allruns.exe</code>. Click any screenshot to inspect full-resolution details.</p>
+        </div>
+
+        <div class="gallery-panel">
+          <div class="shot-tabs" role="tablist" aria-label="Screenshot Views">
+            <button
+              type="button"
+              class="btn btn-tab active"
+              data-shot-src="./assets/screenshot-light-main.png"
+              data-shot-alt="AllRuns Light Theme Main Explorer"
+              data-shot-caption="Main Explorer (Light Theme) — Category sidebar, grouped launch locations, extracted 16×16 shell icons, Verified/Catalog badges, and Bottom Details Inspector."
+            >1. Main Explorer (Light)</button>
+            <button
+              type="button"
+              class="btn btn-tab"
+              data-shot-src="./assets/screenshot-light-options.png"
+              data-shot-alt="AllRuns Options and Privacy Dialog"
+              data-shot-caption="Options &amp; Preferences (Light Theme) — Theme toggle, offline Authenticode default, extended DFIR hashes (MD5/SHA-1/ImpHash), and opt-in VirusTotal settings."
+            >2. Options &amp; Privacy</button>
+            <button
+              type="button"
+              class="btn btn-tab"
+              data-shot-src="./assets/screenshot-light-help.png"
+              data-shot-alt="AllRuns Help and Filter Syntax Dialog"
+              data-shot-caption="Help &amp; Shortcuts (F1) — Structured filter query reference (sig:unsigned, cat:wmi, status:added), keyboard shortcuts, and safety guarantees."
+            >3. Help &amp; Shortcuts</button>
+            <button
+              type="button"
+              class="btn btn-tab"
+              data-shot-src="./assets/screenshot-dark-main.png"
+              data-shot-alt="AllRuns Dark Theme Comparison"
+              data-shot-caption="Dark Theme Mode — Full contrast-calibrated palette for incident response and low-light workstations."
+            >4. Dark Mode</button>
+          </div>
+
+          <div class="shot-stage">
+            <img
+              id="active-shot-img"
+              src="./assets/screenshot-light-main.png"
+              alt="AllRuns Light Theme Main Explorer"
+            />
+            <div class="shot-stage-caption">
+              <span id="active-shot-caption">Main Explorer (Light Theme) — Category sidebar, grouped launch locations, extracted 16×16 shell icons, Verified/Catalog badges, and Bottom Details Inspector.</span>
+              <span>Click image for full-size view (1650×1025)</span>
+            </div>
+          </div>
+
+          <div class="shot-thumbs">
+            <button
+              type="button"
+              class="thumb-card active"
+              data-shot-src="./assets/screenshot-light-main.png"
+              data-shot-alt="AllRuns Light Theme Main Explorer"
+              data-shot-caption="Main Explorer (Light Theme) — Category sidebar, grouped launch locations, extracted 16×16 shell icons, Verified/Catalog badges, and Bottom Details Inspector."
+            >
+              <img src="./assets/screenshot-light-main.png" alt="Thumbnail: Main Explorer Light" />
+              <div class="thumb-label">Main Explorer (Light)</div>
+            </button>
+            <button
+              type="button"
+              class="thumb-card"
+              data-shot-src="./assets/screenshot-light-options.png"
+              data-shot-alt="AllRuns Options and Privacy Dialog"
+              data-shot-caption="Options &amp; Preferences (Light Theme) — Theme toggle, offline Authenticode default, extended DFIR hashes (MD5/SHA-1/ImpHash), and opt-in VirusTotal settings."
+            >
+              <img src="./assets/screenshot-light-options.png" alt="Thumbnail: Options Dialog" />
+              <div class="thumb-label">Options &amp; Privacy</div>
+            </button>
+            <button
+              type="button"
+              class="thumb-card"
+              data-shot-src="./assets/screenshot-light-help.png"
+              data-shot-alt="AllRuns Help and Filter Syntax Dialog"
+              data-shot-caption="Help &amp; Shortcuts (F1) — Structured filter query reference (sig:unsigned, cat:wmi, status:added), keyboard shortcuts, and safety guarantees."
+            >
+              <img src="./assets/screenshot-light-help.png" alt="Thumbnail: Help &amp; Shortcuts" />
+              <div class="thumb-label">Help &amp; Shortcuts</div>
+            </button>
+            <button
+              type="button"
+              class="thumb-card"
+              data-shot-src="./assets/screenshot-dark-main.png"
+              data-shot-alt="AllRuns Dark Theme Comparison"
+              data-shot-caption="Dark Theme Mode — Full contrast-calibrated palette for incident response and low-light workstations."
+            >
+              <img src="./assets/screenshot-dark-main.png" alt="Thumbnail: Dark Theme" />
+              <div class="thumb-label">Dark Mode</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policies & Documentation Portal Cards -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Policies &amp; Governance</span>
+          <h2>Documentation &amp; Legal Pages</h2>
+          <p>Review usage terms, system modification precautions, offline privacy guarantees, and complete data removal instructions.</p>
+        </div>
+
+        <div class="card-grid-4">
+          <article class="card">
+            <span class="pill pill-danger" style="align-self: flex-start;">Legal</span>
+            <h3>Terms of Use</h3>
+            <p>Pre-1.0 bug disclaimers, Registry &amp; system file risks, Boot Guard scope, and GPL-3.0 Sections 15–16 warranty notice.</p>
+            <a class="card-footer-link" href="./terms.html">Read Terms of Use &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-verified" style="align-self: flex-start;">Offline-First</span>
+            <h3>Privacy Policy</h3>
+            <p>Zero telemetry, local data paths, sensitive folder exclusions, and opt-in VirusTotal SHA-256 hash lookups.</p>
+            <a class="card-footer-link" href="./privacy.html">Read Privacy Policy &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-catalog" style="align-self: flex-start;">Cleanup</span>
+            <h3>Data Deletion Guide</h3>
+            <p>How to restore disabled entries safely first, remove <code>config.json</code> / <code>undo_log.json</code>, and uninstall cleanly.</p>
+            <a class="card-footer-link" href="./data-deletion.html">Read Deletion Guide &rarr;</a>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-warning" style="align-self: flex-start;">Risk Matrix</span>
+            <h3>Safety &amp; Recovery</h3>
+            <p>High-risk Windows keys (<code>BootExecute</code>, <code>Userinit</code>, Drivers, LSA), pre-edit checklist, and recovery playbook.</p>
+            <a class="card-footer-link" href="./safety.html">Read Safety Guide &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Safety Summary Table -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Transparency Matrix</span>
+          <h2>Privacy &amp; Safety Guarantees at a Glance</h2>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="web-table">
+              <thead>
+                <tr>
+                  <th>Subsystem</th>
+                  <th>Default Behavior</th>
+                  <th>Safety / Privacy Control</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Authenticode &amp; Catalog Verify</strong></td>
+                  <td>Parallel local <code>WinVerifyTrust</code> &amp; <code>CryptCATAdmin*</code> signature verification</td>
+                  <td><span class="pill pill-verified">Verified Offline</span> Cache-only flags prevent CRL network stalls</td>
+                </tr>
+                <tr>
+                  <td><strong>Reversible Undo Ledger</strong></td>
+                  <td>Records original Registry values, service <code>Start</code> types, and tasks prior to edits</td>
+                  <td><span class="pill pill-catalog">Undoable</span> Stored locally in <code>undo_log.json</code> + <code>AutorunsDisabled</code></td>
+                </tr>
+                <tr class="row-warning">
+                  <td><strong>Critical Boot Guard</strong></td>
+                  <td>Guards <code>Userinit</code>, <code>Shell</code>, <code>BootExecute</code>, core drivers &amp; LSA</td>
+                  <td><span class="pill pill-warning">Secondary Confirm</span> Warns before potentially breaking boot/logon</td>
+                </tr>
+                <tr>
+                  <td><strong>VirusTotal &amp; CRL Recheck</strong></td>
+                  <td>Disabled on startup and during all default scans</td>
+                  <td><span class="pill pill-verified">Zero Network Default</span> SHA-256 hash lookups only; binaries never uploaded</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="./assets/logo.svg" alt="AllRuns Logo" />
+            <span>AllRuns</span>
+          </div>
+          <p style="margin: 0; font-size: 13.5px; color: var(--text-muted); max-width: 340px;">
+            Open-source Rust persistence &amp; autorun explorer (<code>com.hrshd1eux.allruns</code>) licensed under GNU GPL-3.0-only.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="./index.html">Overview &amp; Features</a></li>
+            <li><a href="./index.html#screenshots">UI Screenshots</a></li>
+            <li><a href="./safety.html">Safety &amp; Recovery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Policies &amp; Legal</h4>
+          <ul>
+            <li><a href="./terms.html">Terms of Use</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./data-deletion.html">Data Deletion Guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project &amp; Support</h4>
+          <ul>
+            <li><a href="https://github.com/HrshD1eux/AllRuns" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/HrshD1eux/AllRuns/releases" target="_blank" rel="noopener">Releases &amp; Checksums</a></li>
+            <li><a href="https://github.com/HrshD1eux/AllRuns/issues" target="_blank" rel="noopener">Report Bugs / Issues</a></li>
+            <li><a href="mailto:hrshd1eux@proton.me">hrshd1eux@proton.me</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright &copy; 2026 HrshD1eux &bull; GNU GPL-3.0-only</span>
+        <span>Early Preview (<code>v0.1.0</code>) &mdash; Review Safety Warnings Before Modifying System Entries</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-size Screenshot Modal -->
+  <div id="shot-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Zoom View">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title">AllRuns Screenshot</span>
+        <button id="lightbox-close" type="button" class="btn btn-sm">Close (Esc)</button>
+      </div>
+      <img id="lightbox-img" src="./assets/screenshot-light-main.png" alt="Zoomed AllRuns Screenshot" />
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

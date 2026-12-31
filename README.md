@@ -16,11 +16,11 @@
 
   <p>
     <a href="#key-capabilities">Capabilities</a> •
+    <a href="#screenshots">Screenshots</a> •
     <a href="#asep-coverage">ASEP Coverage</a> •
     <a href="#installation--verification">Download &amp; Verify</a> •
     <a href="#cli-quick-start">CLI Quick Start</a> •
-    <a href="#query-syntax--shortcuts">Queries &amp; Shortcuts</a> •
-    <a href="#architecture">Architecture</a> •
+    <a href="#policies--documentation-portal">Policies &amp; Docs</a> •
     <a href="CONTRIBUTING.md">Contributing</a>
   </p>
 </div>
@@ -30,6 +30,22 @@
 **AllRuns** (`com.hrshd1eux.allruns`) is a high-performance, offline-first endpoint persistence and Auto-Start Extension Point (ASEP) explorer written in Rust.
 
 Legacy startup tools frequently freeze the UI during sequential certificate checks, lack dark mode, lack structured baseline diffing (*"what changed since last week?"*), and offer no guardrails against bricking Windows boot. AllRuns streams parallel collection and cryptographic verification onto background worker pools while keeping every mutation atomic, reversible, and boot-safe.
+
+> [!WARNING]
+> **Early-Stage Project Notice (`v0.1.x`):** AllRuns is a newly created open-source project. Bugs, UI glitches, collector edge cases, unexpected errors, or false positives/negatives in signature or risk indicators can occur. Always verify findings carefully and avoid untested bulk edits on production machines.
+
+> [!CAUTION]
+> **Windows Registry, Drivers & System File Modification Risk:** Read-only scanning never alters your system, but choosing **Disable**, **Enable**, or **Delete** directly edits Windows Registry hives (`Winlogon\Shell`, `Userinit`, `BootExecute`, `AppInit_DLLs`, `IFEO`, `LSA`), Win32 Services, Kernel/FS Drivers, Scheduled Tasks, WMI subscriptions, BITS jobs, or startup files. Removing or altering essential OS/driver entries can cause **unbootable Windows, black/broken logon screens, BSODs, network/print failures, or broken software**. Always create a System Restore point + Baseline snapshot first, review Critical Boot Guard warnings carefully, and preserve `undo_log.json` to revert changes. See [Safety Advisories](docs/safety.html) and [Terms of Use](docs/terms.html).
+
+---
+
+## Screenshots
+
+| Light Theme (Main Explorer & Details Inspector) | Dark Theme Comparison |
+|---|---|
+| ![AllRuns Light Theme](docs/assets/screenshot-light-main.png) | ![AllRuns Dark Theme](docs/assets/screenshot-dark-main.png) |
+
+Browse more screenshots and the interactive Light-UI web portal under [`docs/index.html`](docs/index.html) (GitHub Pages: `https://hrshd1eux.github.io/AllRuns/`).
 
 ---
 
@@ -206,6 +222,16 @@ crates/
 - **Cross-Platform Scope:** Linux (`systemd` / XDG `.desktop`) and macOS (`launchd` `.plist`) collector parsers compile, run, and pass CI natively on Ubuntu and macOS; live registry/service mutations and full ASEP depth target Windows x64.
 
 ---
+
+## Policies & Documentation Portal
+
+AllRuns includes static Light-theme web pages designed for **GitHub Pages** (`docs/`):
+
+- **Portal Home & Screenshots:** [docs/index.html](docs/index.html) (`https://hrshd1eux.github.io/AllRuns/`)
+- **Terms of Use & System Warnings:** [docs/terms.html](docs/terms.html) (`https://hrshd1eux.github.io/AllRuns/terms.html`)
+- **Privacy Policy:** [docs/privacy.html](docs/privacy.html) (`https://hrshd1eux.github.io/AllRuns/privacy.html`)
+- **Data Deletion & Uninstall Guide:** [docs/data-deletion.html](docs/data-deletion.html) (`https://hrshd1eux.github.io/AllRuns/data-deletion.html`)
+- **Safety Advisories & Registry Recovery:** [docs/safety.html](docs/safety.html) (`https://hrshd1eux.github.io/AllRuns/safety.html`)
 
 ## Security & Contributing
 

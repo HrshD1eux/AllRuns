@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety Advisories &amp; Registry Warnings — AllRuns</title>
+  <meta name="description" content="New project warnings, Windows Registry & system file risks, Critical Boot Guard behavior, and recovery steps for AllRuns." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="nav-brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="AllRuns Logo" />
+        <span>AllRuns</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./index.html#screenshots">Screenshots</a>
+        <a class="nav-link active" href="./safety.html">Safety &amp; Risks</a>
+        <a class="nav-link" href="./terms.html">Terms of Use</a>
+        <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+        <a class="nav-link" href="./data-deletion.html">Data Deletion</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-sm" href="https://github.com/HrshD1eux/AllRuns" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-sm btn-primary" href="https://github.com/HrshD1eux/AllRuns/releases" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="./index.html">Home</a> <span>/</span> <span>Safety &amp; Risks</span>
+      </div>
+      <h1>Safety Advisories &amp; System Modification Warnings</h1>
+      <p>
+        Practical safety guidance before altering Windows persistence settings. Scanning is always read-only; mutations affect live OS configuration.
+      </p>
+      <div class="doc-hero-meta">
+        <span class="pill pill-warning">Early Project v0.1.0 Warning</span>
+        <span class="pill pill-danger">Critical Boot Guard</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container doc-layout">
+    <aside class="doc-toc" aria-label="Table of Contents">
+      <p class="doc-toc-title">On This Page</p>
+      <nav>
+        <a href="#new-project">1. Early Release Notice</a>
+        <a href="#risk-matrix">2. Registry &amp; File Matrix</a>
+        <a href="#checklist">3. Pre-Edit Checklist</a>
+        <a href="#recovery">4. Recovery Playbook</a>
+      </nav>
+      <hr />
+      <p class="doc-toc-title">Related Pages</p>
+      <nav>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./data-deletion.html">Data Deletion Guide</a>
+      </nav>
+    </aside>
+
+    <div class="doc-article">
+      <div id="new-project" class="callout callout-warning" role="alert">
+        <strong class="callout-title">
+          <span class="pill pill-warning">NEW PROJECT WARNING</span>
+          Pre-1.0 Software: Bugs &amp; Edge Cases Can Happen
+        </strong>
+        <p>
+          AllRuns is a newly released open-source project (<code>v0.1.0</code>). Although automated tests cover path resolution, offline hive loading, signature verification, and undo serialization, complex real-world Windows hosts (proprietary EDR/antivirus drivers, corrupted Registry values, domain policies, or unusual shell extensions) can trigger bugs, parsing glitches, or unexpected errors. <strong>Test in a VM or create a Restore Point before making bulk system changes.</strong>
+        </p>
+      </div>
+
+      <section id="risk-matrix" class="doc-card">
+        <h2>2. High-Risk Persistence Locations &amp; Potential Impact</h2>
+        <p>The table below outlines what can break if critical Registry values, services, drivers, or system files are wrongly disabled or deleted:</p>
+        <div class="table-card" style="margin-top: 12px; margin-bottom: 0;">
+          <div class="table-scroll">
+            <table class="web-table">
+              <thead>
+                <tr>
+                  <th>Persistence Surface</th>
+                  <th>Protected Examples</th>
+                  <th>Potential Issue if Wrongly Altered</th>
+                  <th>AllRuns Guard</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-danger">
+                  <td><strong>Boot Execute &amp; KnownDLLs</strong></td>
+                  <td><code>autocheck autochk *</code>, core <code>KnownDLLs</code></td>
+                  <td>Windows may fail early boot disk checks or kernel subsystem startup (BSOD).</td>
+                  <td><span class="pill pill-danger">CRITICAL BOOT GUARD</span></td>
+                </tr>
+                <tr class="row-danger">
+                  <td><strong>Winlogon Shell &amp; Userinit</strong></td>
+                  <td><code>Winlogon\Userinit</code>, <code>Winlogon\Shell</code> (<code>explorer.exe</code>)</td>
+                  <td>User signs in to a blank/black screen or logs right back out.</td>
+                  <td><span class="pill pill-danger">CRITICAL BOOT GUARD</span></td>
+                </tr>
+                <tr class="row-danger">
+                  <td><strong>Kernel &amp; FS Drivers</strong></td>
+                  <td>Boot/System drivers (<code>Start=0/1</code>), storage/filesystem filters, AV/EDR drivers</td>
+                  <td>Unbootable OS, inaccessible NVMe/BitLocker volumes, or stop errors.</td>
+                  <td><span class="pill pill-danger">CRITICAL BOOT GUARD</span></td>
+                </tr>
+                <tr class="row-warning">
+                  <td><strong>LSA &amp; Security Providers</strong></td>
+                  <td><code>Security Packages</code>, <code>Authentication Packages</code>, <code>Notification Packages</code></td>
+                  <td>Windows sign-in, Kerberos/NTLM, password changes, or RDP auth may break.</td>
+                  <td><span class="pill pill-warning">Guarded / Surgical Edit</span></td>
+                </tr>
+                <tr class="row-warning">
+                  <td><strong>Winsock2 &amp; Network Providers</strong></td>
+                  <td><code>Protocol_Catalog9</code>, <code>NameSpace_Catalog5</code>, <code>NetworkProvider\Order</code></td>
+                  <td>Complete loss of TCP/IP sockets, DNS resolution, VPNs, or mapped drives.</td>
+                  <td><span class="pill pill-warning">OS Component Caution</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Services, Tasks &amp; ShellEx</strong></td>
+                  <td>Win32 services, Task Scheduler XMLs, Explorer context menus, Office add-ins</td>
+                  <td>Broken software updaters, missing audio utilities, or Explorer instability if corrupted.</td>
+                  <td><span class="pill pill-catalog">Undoable via Ledger</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Startup Shortcuts &amp; Files</strong></td>
+                  <td>User/Common Startup <code>.lnk</code> items, target binaries</td>
+                  <td>Removing entries or target executables prevents those programs from launching at login.</td>
+                  <td><span class="pill pill-muted">Verify First</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="checklist" class="doc-card">
+        <h2>3. Recommended Safety Checklist Before Any Change</h2>
+        <ol>
+          <li><strong>Create a Windows System Restore Point</strong> prior to modifying unfamiliar system entries.</li>
+          <li><strong>Save an AllRuns Baseline First:</strong> Click <em>Save Baseline</em> (<code>.json</code> or XML <code>.arn</code>) for a complete before-edit snapshot.</li>
+          <li><strong>Understand <code>Catalog Verified</code>:</strong> Inbox Windows binaries in <code>C:\Windows\System32</code> are catalog-signed by Microsoft Windows—do not treat them as unsigned malware.</li>
+          <li><strong>Prefer Disable Over Delete:</strong> Disable questionable entries first, reboot and verify stability, and only delete once confirmed safe.</li>
+          <li><strong>Export <code>.reg</code> Backup:</strong> Click <em>Export .reg</em> in the Bottom Details Inspector before modifying unfamiliar Registry keys.</li>
+          <li><strong>Inspect Arguments &amp; Definitions:</strong> Use <em>Jump to Registry</em>, <em>Open File Location</em>, and <em>View Definition</em> (Tasks/WMI/BITS) before taking action.</li>
+        </ol>
+      </section>
+
+      <section id="recovery" class="doc-card">
+        <h2>4. Recovery Playbook</h2>
+        <h3>Inside AllRuns (Windows Still Boots)</h3>
+        <p>
+          Open <strong>Undo History (N)</strong> in the toolbar &rarr; select the change &rarr; click <strong>Revert</strong>. AllRuns restores the original Registry value (including surgical multi-string / CSV entries and <code>AutorunsDisabled</code> moves), original service <code>Start</code> type, or scheduled task state.
+        </p>
+        <h3>Using Task Manager or Exported <code>.reg</code></h3>
+        <p>
+          If <code>explorer.exe</code> fails to start on login after editing <code>Winlogon\Shell</code>, press <code>Ctrl+Shift+Esc</code> &rarr; <em>File &rarr; Run new task</em> &rarr; open <code>allruns.exe</code> to revert via Undo History, or open <code>regedit.exe</code> to import your exported <code>.reg</code> backup.
+        </p>
+        <h3>Windows Recovery Environment (<code>WinRE</code>) / Safe Mode</h3>
+        <p>
+          If Windows cannot boot after altering boot drivers or <code>BootExecute</code>, enter <strong>Advanced Startup &rarr; Troubleshoot &rarr; Advanced options &rarr; System Restore</strong> (or Safe Mode / Command Prompt to restore a backup).
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>AllRuns &bull; Safety &amp; Recovery &bull; Copyright &copy; 2026 HrshD1eux</span>
+        <span>
+          <a href="./index.html">Overview</a> &bull;
+          <a href="./terms.html">Terms</a> &bull;
+          <a href="./privacy.html">Privacy</a> &bull;
+          <a href="./data-deletion.html">Data Deletion</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

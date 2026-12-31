@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — AllRuns</title>
+  <meta name="description" content="AllRuns Terms of Use, Early-Release / Beta Notice, Registry & System File Warnings, and GPL-3.0-only Warranty Disclaimers." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="nav-brand" href="./index.html">
+        <img src="./assets/logo.svg" alt="AllRuns Logo" />
+        <span>AllRuns</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-link" href="./index.html">Overview</a>
+        <a class="nav-link" href="./index.html#screenshots">Screenshots</a>
+        <a class="nav-link" href="./safety.html">Safety &amp; Risks</a>
+        <a class="nav-link active" href="./terms.html">Terms of Use</a>
+        <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+        <a class="nav-link" href="./data-deletion.html">Data Deletion</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-sm" href="https://github.com/HrshD1eux/AllRuns" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-sm btn-primary" href="https://github.com/HrshD1eux/AllRuns/releases" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="./index.html">Home</a> <span>/</span> <span>Terms of Use</span>
+      </div>
+      <h1>Terms of Use &amp; System Risk Disclaimers</h1>
+      <p>
+        By downloading, compiling, running, or distributing <strong>AllRuns</strong> (<code>com.hrshd1eux.allruns</code>, GUI <code>allruns</code> and CLI <code>allruns-cli</code>), you acknowledge the terms, license conditions, and system warnings below.
+      </p>
+      <div class="doc-hero-meta">
+        <span class="pill pill-danger">Last Updated: December 31, 2026</span>
+        <span class="pill pill-warning">Early Release v0.1.x Notice</span>
+        <span class="pill pill-catalog">GNU GPL-3.0-only</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container doc-layout">
+    <aside class="doc-toc" aria-label="Table of Contents">
+      <p class="doc-toc-title">On This Page</p>
+      <nav>
+        <a href="#beta-warning">1. New Project Warning</a>
+        <a href="#system-risk">2. Registry &amp; File Risks</a>
+        <a href="#guardrails">3. Guardrails &amp; Limits</a>
+        <a href="#license">4. GPL-3.0 License</a>
+        <a href="#third-party">5. Third-Party Services</a>
+        <a href="#warranty">6. Warranty &amp; Liability</a>
+      </nav>
+      <hr />
+      <p class="doc-toc-title">Related Pages</p>
+      <nav>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./data-deletion.html">Data Deletion Guide</a>
+        <a href="./safety.html">Safety &amp; Recovery</a>
+      </nav>
+    </aside>
+
+    <div class="doc-article">
+      <div id="beta-warning" class="callout callout-warning" role="alert">
+        <strong class="callout-title">
+          <span class="pill pill-warning">1. NEW PROJECT / EARLY DEVELOPMENT WARNING</span>
+          Bugs, Collector Gaps &amp; Unexpected Errors Can Occur
+        </strong>
+        <p>
+          AllRuns is a <strong>newly created open-source project</strong> (<code>v0.1.x</code>). Although tested against automated test suites and real Windows environments, <strong>bugs, UI glitches, crashes, parsing edge cases, and false-positive or false-negative trust/risk flags can appear during usage</strong>. Always inspect findings independently before disabling or deleting entries—especially on production workstations or servers.
+        </p>
+      </div>
+
+      <div id="system-risk" class="callout callout-danger" role="alert">
+        <strong class="callout-title">
+          <span class="pill pill-danger">2. WINDOWS REGISTRY &amp; SYSTEM FILE MODIFICATION WARNING</span>
+          Potential Boot Failure, Logon Lockout, or Software Breakage
+        </strong>
+        <p>
+          Triggering <strong>Disable</strong>, <strong>Enable</strong>, or <strong>Delete</strong>—especially when running as Administrator—directly modifies Windows Registry keys, service records, kernel/filesystem driver settings, scheduled tasks, WMI event subscriptions, BITS jobs, or startup files. Incorrect edits can cause:
+        </p>
+        <ul>
+          <li><strong>Unbootable System or BSODs:</strong> Altering <code>Session Manager\BootExecute</code> (<code>autocheck autochk *</code>), <code>KnownDLLs</code>, or core storage/filesystem/security drivers can stop Windows from booting.</li>
+          <li><strong>Broken Desktop Logon:</strong> Modifying <code>Winlogon\Userinit</code>, <code>Winlogon\Shell</code> (<code>explorer.exe</code>), or <code>LSA</code> Authentication/Security packages can prevent sign-in or leave a blank desktop.</li>
+          <li><strong>Network &amp; Print Failures:</strong> Changing <code>WinSock2</code> LSP catalogs, Network Providers, or Print Monitors can disable networking, VPNs, or printing.</li>
+          <li><strong>Application Breakage or Orphaned Entries:</strong> Removing startup services, scheduled updaters, COM Shell Extensions, Office Add-ins, or <code>.lnk</code> shortcuts may break installed software or alter files/keys needed by third-party programs.</li>
+        </ul>
+      </div>
+
+      <section id="guardrails" class="doc-card">
+        <h2>3. Critical Boot Guard, Undo Ledger &amp; Offline Hives — Scope &amp; Limits</h2>
+        <ul>
+          <li><strong>Read-Only Scanning:</strong> Enumerating persistence entries, computing file hashes, verifying Authenticode/Catalog signatures, and running baseline diffs do not intentionally alter system configuration.</li>
+          <li><strong>Critical Boot Guard Is Best-Effort:</strong> Critical Boot Guard flags known OS-critical paths with a secondary warning prompt, but it cannot recognize every proprietary disk driver, BitLocker filter, EDR agent, or organization GPO required by your hardware. If you confirm a guarded prompt, AllRuns executes your action.</li>
+          <li><strong>Undo Ledger Limits (<code>undo_log.json</code>):</strong> Reversible edits rely on <code>undo_log.json</code> and <code>AutorunsDisabled</code> backup entries remaining intact. Unexpected power loss mid-write, disk failure, antivirus quarantine, Windows Feature Updates, or external Registry changes may prevent automated one-click revert.</li>
+          <li><strong>Offline Hive Analysis (<code>--offline-windows</code> / <code>RegLoadAppKeyW</code>):</strong> Always analyze forensic copies/snapshots rather than irreplaceable original disk images whenever possible.</li>
+        </ul>
+      </section>
+
+      <section id="license" class="doc-card">
+        <h2>4. License &amp; Acceptable Administrative Use</h2>
+        <p>
+          AllRuns is free open-source software licensed under the <strong>GNU General Public License v3.0 only</strong> (<code>GPL-3.0-only</code>), Copyright &copy; 2026 HrshD1eux (<code>&lt;hrshd1eux@proton.me&gt;</code>).
+        </p>
+        <ul>
+          <li>You may run, study, modify, and redistribute AllRuns under the <a href="https://github.com/HrshD1eux/AllRuns/blob/main/LICENSE" target="_blank" rel="noopener">GNU GPL-3.0 License</a>.</li>
+          <li>You agree to run AllRuns only on systems and offline images that you own or have explicit authorization to inspect and administer.</li>
+          <li><strong>Binary Checksum Verification:</strong> Release archives and <code>SHA256SUMS.txt</code> are signed with OpenSSL (<code>SHA256SUMS.txt.sig</code>), while Windows <code>.exe</code> installers/binaries are not currently Authenticode-signed by a commercial Certificate Authority. Always verify <code>SHA256SUMS.txt.sig</code> before executing downloads.</li>
+        </ul>
+      </section>
+
+      <section id="third-party" class="doc-card">
+        <h2>5. Optional Third-Party Services</h2>
+        <p>
+          AllRuns initiates zero outbound network requests by default. If you explicitly enable <strong>VirusTotal v3 SHA-256 hash lookups</strong> (with your own API key) or <strong>online CRL/OCSP revocation checks</strong>, those queries go directly from your device to the external provider under their respective terms and privacy policies. AllRuns transmits only SHA-256 file hashes to VirusTotal and never uploads binaries or documents.
+        </p>
+      </section>
+
+      <section id="warranty" class="doc-card">
+        <h2>6. Disclaimer of Warranty &amp; Limitation of Liability (GPL-3.0 Sections 15 &amp; 16)</h2>
+        <p>
+          <strong>THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW.</strong> EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM &ldquo;AS IS&rdquo; WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+        </p>
+        <p>
+          IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF DATA, REGISTRY CORRUPTION, BOOT FAILURE, SYSTEM DOWNTIME, OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>AllRuns &bull; Terms of Use &bull; Copyright &copy; 2026 HrshD1eux (<code>hrshd1eux@proton.me</code>)</span>
+        <span>
+          <a href="./index.html">Overview</a> &bull;
+          <a href="./safety.html">Safety</a> &bull;
+          <a href="./privacy.html">Privacy</a> &bull;
+          <a href="./data-deletion.html">Data Deletion</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
